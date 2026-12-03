@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { Dropdown, Label, Avatar } from "@heroui/react";
 import { User } from "better-auth";
 import { useRouter } from "next/navigation";
@@ -29,7 +28,7 @@ export default function UserMenu({ user }: Props) {
         <Avatar>
           <Avatar.Image
             alt={user.name}
-            src={user.image ?? "/globe.svg"}
+            src={user.image || "/images/user.png"}
             height={40}
             width={40}
           />
