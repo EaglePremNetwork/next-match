@@ -15,6 +15,8 @@ type MessageDto = {
   recipientId: string;
   recipientName: string;
   recipientImage: string | null;
+  senderDeleted: boolean;
+  recipientDeleted: boolean;
 };
 
 type MessageWithSenderRecipient = Prisma.MessageGetPayload<{
@@ -23,6 +25,8 @@ type MessageWithSenderRecipient = Prisma.MessageGetPayload<{
     text: true;
     created: true;
     dateRead: true;
+    senderDeleted: true;
+    recipientDeleted: true;
     sender: {
       select: {
         userId: true;

@@ -1,5 +1,4 @@
 import { MessageDto, MessageWithSenderRecipient } from "./types";
-import { formatShortDateTime } from "./util";
 
 export function mapMessageToMessageDto(
   message: MessageWithSenderRecipient,
@@ -9,13 +8,15 @@ export function mapMessageToMessageDto(
   return {
     id: message.id,
     text: message.text,
-    created: formatShortDateTime(message.created),
-    dateRead: message.dateRead ? formatShortDateTime(message.created) : null,
+    created: message.created.toISOString(),
+    dateRead: message.dateRead ? message.dateRead.toISOString() : null,
     senderId: message.sender.userId,
     senderName: message.sender.name,
     senderImage: message.sender.image,
     recipientId: message.recipient.userId,
     recipientName: message.recipient.name,
     recipientImage: message.recipient.image,
+    senderDeleted: message.senderDeleted,
+    recipientDeleted: message.recipientDeleted,
   };
 }
