@@ -24,6 +24,7 @@ export default function MemberImage({ photo }: Props) {
       ) : (
         <Image
           src={photo.url}
+          unoptimized
           alt="Image of member"
           width={300}
           height={300}

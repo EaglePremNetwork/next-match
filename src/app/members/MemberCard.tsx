@@ -19,6 +19,7 @@ export default function MemberCard({ member, likeIds }: Props) {
       <Card className="p-0 transition-all duration-300 hover:scale-105 hover:shadow-xl">
         <Image
           src={member?.image || "/images/user.png"}
+          unoptimized
           alt={member.name}
           width={500}
           height={500}
